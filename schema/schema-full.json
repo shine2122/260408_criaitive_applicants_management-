@@ -1,0 +1,311 @@
+{
+  "tables": [
+    {
+      "id": "tbl2NmdqC6E1PyM99",
+      "name": "강사진",
+      "primaryFieldId": "fldBzJImshoHKTkUW",
+      "fields": [
+        {
+          "id": "fldBzJImshoHKTkUW",
+          "name": "이름",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldwZmWiqSVHVkhsI",
+          "name": "전문분야",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fld3VORSNJoqKuSu6",
+          "name": "소개",
+          "type": "multilineText"
+        },
+        {
+          "id": "fld5vjbg6LSgGQq4G",
+          "name": "SNS채널",
+          "type": "url"
+        },
+        {
+          "id": "fldpZ1lJHWVBE2o3r",
+          "name": "선발된 수강생",
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tbla3A5tlsorQRSRv",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldtTRclIcpFGEhWJ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tblUPeG66RcmcyoF2",
+      "name": "교육프로그램",
+      "primaryFieldId": "fldAmLaCVaLgp7M5C",
+      "fields": [
+        {
+          "id": "fldAmLaCVaLgp7M5C",
+          "name": "프로그램명",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldcZg54nzpGeZcAy",
+          "name": "설명",
+          "type": "multilineText"
+        },
+        {
+          "id": "fldADJWT8tZvTygV0",
+          "name": "대상",
+          "type": "singleLineText"
+        },
+        {
+          "id": "flddicLjbfxYS7st6",
+          "name": "유형",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selM7jKFuJPp7xQyu",
+                "name": "특강",
+                "color": "grayLight2"
+              },
+              {
+                "id": "selx6r1WZTRODUT46",
+                "name": "워크숍",
+                "color": "grayLight2"
+              },
+              {
+                "id": "sel1sivSjCuxjaSAe",
+                "name": "정규수업",
+                "color": "grayLight2"
+              },
+              {
+                "id": "selNVqO4CxtAAvcap",
+                "name": "온라인",
+                "color": "grayLight2"
+              },
+              {
+                "id": "selQFghuYkB0YCVwd",
+                "name": "컨설팅",
+                "color": "grayLight2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fldEamR2OKuxdbXJ9",
+          "name": "선발된 수강생",
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tbla3A5tlsorQRSRv",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldwRqL2mOiS21WQk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbla3A5tlsorQRSRv",
+      "name": "선발된 수강생",
+      "primaryFieldId": "fldy2bJfAQhUdgK3z",
+      "fields": [
+        {
+          "id": "fldy2bJfAQhUdgK3z",
+          "name": "이름",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldh4WnNUuwxdQ3jS",
+          "name": "연락처",
+          "type": "phoneNumber"
+        },
+        {
+          "id": "fldZPYhwUlp2jTdBj",
+          "name": "소속",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fld3lPBkEuWGFWb4q",
+          "name": "이메일",
+          "type": "email"
+        },
+        {
+          "id": "fldAiaIpxJ8g0Ta8c",
+          "name": "교육과정",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "seldKnbnLoojxw2yY",
+                "name": "대학·교육기관 프로그램",
+                "color": "grayLight2"
+              },
+              {
+                "id": "selzKLNmg6NBibamY",
+                "name": "AI 이미지 생성 교육",
+                "color": "grayLight2"
+              },
+              {
+                "id": "selTEQC6K0DQbj5dy",
+                "name": "AI 영상 생성 교육",
+                "color": "grayLight2"
+              },
+              {
+                "id": "selfvQGTvLOA58j9W",
+                "name": "1인 크리에이터 과정",
+                "color": "grayLight2"
+              },
+              {
+                "id": "selkbZh1pnCZV9ubR",
+                "name": "기업·공공기관 워크숍",
+                "color": "grayLight2"
+              },
+              {
+                "id": "sel4rAl4ynhUjRMuJ",
+                "name": "AI 워크플로우 컨설팅",
+                "color": "grayLight2"
+              },
+              {
+                "id": "sels5Z2k0uhAnlEi5",
+                "name": "MCP & Vibe Coding",
+                "color": "grayLight2"
+              },
+              {
+                "id": "selUDHLM1YW8wibck",
+                "name": "45+ 세대 인생 2막 과정",
+                "color": "grayLight2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fldwRqL2mOiS21WQk",
+          "name": "교육프로그램",
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblUPeG66RcmcyoF2",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldEamR2OKuxdbXJ9"
+          }
+        },
+        {
+          "id": "flduddLzf5tYvioNt",
+          "name": "유형 (from 교육프로그램)",
+          "type": "multipleLookupValues",
+          "options": {
+            "isValid": true,
+            "recordLinkFieldId": "fldwRqL2mOiS21WQk",
+            "fieldIdInLinkedTable": "flddicLjbfxYS7st6",
+            "result": {
+              "type": "singleSelect",
+              "options": {
+                "choices": [
+                  {
+                    "id": "selM7jKFuJPp7xQyu",
+                    "name": "특강",
+                    "color": "grayLight2"
+                  },
+                  {
+                    "id": "selx6r1WZTRODUT46",
+                    "name": "워크숍",
+                    "color": "grayLight2"
+                  },
+                  {
+                    "id": "sel1sivSjCuxjaSAe",
+                    "name": "정규수업",
+                    "color": "grayLight2"
+                  },
+                  {
+                    "id": "selNVqO4CxtAAvcap",
+                    "name": "온라인",
+                    "color": "grayLight2"
+                  },
+                  {
+                    "id": "selQFghuYkB0YCVwd",
+                    "name": "컨설팅",
+                    "color": "grayLight2"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "fldtTRclIcpFGEhWJ",
+          "name": "강사진",
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tbl2NmdqC6E1PyM99",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldpZ1lJHWVBE2o3r"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tblJJJY5bl3vpqlsL",
+      "name": "신청자",
+      "primaryFieldId": "fldSlPZ7h7on42Mjz",
+      "fields": [
+        {
+          "id": "fldSlPZ7h7on42Mjz",
+          "name": "이름",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldxjrz15XI0sOhsS",
+          "name": "연락처",
+          "type": "phoneNumber"
+        },
+        {
+          "id": "fldnBE55HH4aASXy3",
+          "name": "소속",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldzgH353n1DzNW4o",
+          "name": "이메일",
+          "type": "email"
+        },
+        {
+          "id": "fldLEHgApFu8yVCvu",
+          "name": "신청프로그램",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldjAsOHfLDzFKdQq",
+          "name": "상태",
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selcDnLqHshzsUV5t",
+                "name": "검토중",
+                "color": "grayLight2"
+              },
+              {
+                "id": "selof7bM8sce0882X",
+                "name": "합격",
+                "color": "grayLight2"
+              },
+              {
+                "id": "seltC8pEa76BjByrZ",
+                "name": "대기",
+                "color": "grayLight2"
+              },
+              {
+                "id": "seleTqoYSWBEnuKen",
+                "name": "불합격",
+                "color": "grayLight2"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "lastSynced": "2026-03-28T00:36:31.382Z"
+}

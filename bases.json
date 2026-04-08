@@ -1,0 +1,6 @@
+{
+  "default": "main",
+  "bases": {
+    "main": { "id": "appw7KqWDQbhfmMz6", "description": "크리AI티브 교육 관리" }
+  }
+}
