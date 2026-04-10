@@ -1,0 +1,2711 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>크리AI티브 교육 운영 리포트</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --line: #e5e7eb;
+      --text: #111827;
+      --muted: #667085;
+      --indigo: #4f46e5;
+      --blue-soft: #c7d2fe;
+      --green: #059669;
+      --amber: #d97706;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+      background: linear-gradient(180deg, #f7f8fc 0%, #eef2f7 100%);
+      color: var(--text);
+    }
+    .shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
+    .headline {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    .sub {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.95rem;
+    }
+    .refresh-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: right;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .metric-card {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      border: 1px solid rgba(229,231,235,0.9);
+      padding: 18px 18px 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+    }
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+    .metric-value {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .metric-sub {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .two-column {
+      display: grid;
+      grid-template-columns: 1.7fr 1.1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .insight-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid #e8ecf4;
+      padding: 16px 18px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+    }
+    .insight-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .insight-value {
+      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .insight-detail {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .automation-panel {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .automation-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid #e8ecf4;
+      padding: 18px 20px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+    }
+    .automation-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+    .automation-copy-button {
+      border: 1px solid #d0d5dd;
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .automation-sync-note {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+    .automation-copy-button:hover {
+      background: #f8fafc;
+    }
+    .automation-summary-box {
+      white-space: pre-line;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .automation-action-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .chart-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid #e8ecf4;
+      padding: 18px 20px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.04);
+      min-height: 320px;
+    }
+    .chart-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    .chart-caption {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 240px;
+    }
+    .chart-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .chart-stat {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e8ecf4;
+    }
+    .chart-stat-label {
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-bottom: 4px;
+    }
+    .chart-stat-value {
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+    }
+    .program-row {
+      padding: 14px 0;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .program-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+    .program-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .mini-bars {
+      display: grid;
+      gap: 6px;
+    }
+    .mini-bar {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .mini-track {
+      height: 10px;
+      background: #edf0f5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .applied { background: var(--blue-soft); }
+    .accepted { background: var(--indigo); }
+    .completed { background: var(--green); }
+    .program-rates {
+      display: flex;
+      gap: 18px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .issue-card {
+      border: 1px solid #eceff5;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: #fafbff;
+    }
+    .issue-card.is-collapsed .issue-card-body {
+      display: none;
+    }
+    .issue-panel-head {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .issue-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(90px, 1fr));
+      gap: 8px;
+      flex: 1 1 420px;
+    }
+    .issue-summary-card {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e8ecf4;
+    }
+    .issue-summary-label {
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-bottom: 4px;
+    }
+    .issue-summary-value {
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .issue-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .issue-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d0d5dd;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .issue-toggle input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--indigo);
+    }
+    .issue-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 0;
+    }
+    .issue-title-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .issue-toggle-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #d0d5dd;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .issue-card.is-collapsed .issue-toggle-button {
+      transform: rotate(-90deg);
+    }
+    .issue-count {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .issue-progress {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #344054;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .issue-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .issue-card-body {
+      margin-top: 10px;
+    }
+    .issue-meta-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .issue-mini-note {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
+      margin-top: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .issue-copy-button,
+    .issue-export-button {
+      border: 1px solid #d0d5dd;
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .issue-copy-button:hover,
+    .issue-export-button:hover {
+      background: #f8fafc;
+    }
+    .issue-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    .issue-sort-basis {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .issue-targets {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e8ecf4;
+    }
+    .issue-targets-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .issue-target-list {
+      display: grid;
+      gap: 8px;
+    }
+    .issue-target-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #e8ecf4;
+      background: #fff;
+    }
+    .issue-target-item.is-collapsed .issue-target-detail-body {
+      display: none;
+    }
+    .issue-target-item.is-complete {
+      background: #f8fafc;
+      border-color: #d0d5dd;
+      opacity: 0.72;
+    }
+    .issue-target-item.is-hidden {
+      display: none;
+    }
+    .issue-target-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .issue-target-main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .issue-target-header {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+    .issue-target-checkbox {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: var(--indigo);
+      flex: 0 0 auto;
+    }
+    .issue-target-name {
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .issue-target-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .issue-target-meta-extra {
+      margin-top: 8px;
+    }
+    .issue-target-detail-toggle {
+      border: 1px solid #d0d5dd;
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .issue-target-detail-toggle:hover {
+      background: #f8fafc;
+    }
+    .issue-target-controls {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .issue-target-status,
+    .issue-target-note {
+      width: 100%;
+      border: 1px solid #d0d5dd;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 0.82rem;
+      background: #fff;
+    }
+    .issue-target-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f3f5f9;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .priority {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .priority-높음 {
+      background: #fee4e2;
+      color: var(--danger);
+    }
+    .priority-중간 {
+      background: #fff4e5;
+      color: var(--amber);
+    }
+    .priority-낮음 {
+      background: #e0ecff;
+      color: #175cd3;
+    }
+    .success-box {
+      padding: 16px;
+      border-radius: 16px;
+      background: #edfdf3;
+      border: 1px solid #abefc6;
+      color: #027a48;
+      font-weight: 700;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .bar-row {
+      margin-bottom: 14px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    .bar-track {
+      height: 12px;
+      background: #edf0f5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .blue { background: var(--indigo); }
+    .green { background: var(--green); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #eef2f7;
+      text-align: left;
+      font-size: 0.92rem;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+      margin: 0 0 14px;
+    }
+    input, select {
+      width: 100%;
+      border: 1px solid #d0d5dd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      background: #fff;
+    }
+    .footer-note {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 980px) {
+      .grid-4, .two-column, .grid-2, .filters, .chart-grid {
+        grid-template-columns: 1fr;
+      }
+      .insight-grid {
+        grid-template-columns: 1fr;
+      }
+      .automation-panel {
+        grid-template-columns: 1fr;
+      }
+      .issue-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .issue-target-controls {
+        grid-template-columns: 1fr;
+      }
+      .headline {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .refresh-note {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="headline">
+      <div>
+        <h1>크리AI티브 교육 운영 리포트</h1>
+        <div class="sub">대표용 로컬 HTML 리포트</div>
+      </div>
+      <div class="refresh-note">
+        생성 시각: 2026-04-08 17:07:14<br>
+        Airtable 기준 실시간 재생성 방식
+      </div>
+    </div>
+
+    <div class="grid-4">
+      
+    <div class="metric-card">
+      <div class="metric-label">운영 프로그램</div>
+      <div class="metric-value">8</div>
+      <div class="metric-sub">강사진 8명</div>
+    </div>
+    
+      
+    <div class="metric-card">
+      <div class="metric-label">전체 신청자</div>
+      <div class="metric-value">60</div>
+      <div class="metric-sub">프로그램 연결률 83.3%</div>
+    </div>
+    
+      
+    <div class="metric-card">
+      <div class="metric-label">합격률</div>
+      <div class="metric-value">81.7%</div>
+      <div class="metric-sub">합격자 49명</div>
+    </div>
+    
+      
+    <div class="metric-card">
+      <div class="metric-label">수료율</div>
+      <div class="metric-value">98.0%</div>
+      <div class="metric-sub">수료자 48명</div>
+    </div>
+    
+    </div>
+
+    <div class="insight-grid">
+      
+          <div class="insight-card">
+            <div class="insight-label">가장 이슈 많은 프로그램</div>
+            <div class="insight-value">AI 영상 생성 교육</div>
+            <div class="insight-detail">1건</div>
+          </div>
+          
+          <div class="insight-card">
+            <div class="insight-label">미처리 많은 강사</div>
+            <div class="insight-value">박하늘</div>
+            <div class="insight-detail">1건</div>
+          </div>
+          
+          <div class="insight-card">
+            <div class="insight-label">고위험 포인트</div>
+            <div class="insight-value">프로그램 미연결 우선</div>
+            <div class="insight-detail">미연결 10건 / 미수료 2건</div>
+          </div>
+          
+    </div>
+
+    <div class="chart-grid">
+      <section class="chart-card">
+        <h3>프로그램별 현황</h3>
+        <div class="chart-caption">신청, 합격, 수료 흐름이 많은 프로그램부터 비교합니다.</div>
+        <div class="chart-canvas-wrap"><canvas id="programOverviewChart"></canvas></div>
+        <div id="programChartSummary" class="chart-summary"></div>
+      </section>
+      <section class="chart-card">
+        <h3>상태 분포</h3>
+        <div class="chart-caption">현재 신청자 상태 구성을 한 번에 봅니다.</div>
+        <div class="chart-canvas-wrap"><canvas id="statusDistributionChart"></canvas></div>
+        <div id="statusChartSummary" class="chart-summary"></div>
+      </section>
+      <section class="chart-card">
+        <h3>미처리 이슈 규모</h3>
+        <div class="chart-caption">지금 확인할 운영 이슈의 상대적 크기를 비교합니다.</div>
+        <div class="chart-canvas-wrap"><canvas id="issueBacklogChart"></canvas></div>
+        <div id="issueChartSummary" class="chart-summary"></div>
+      </section>
+    </div>
+
+    <div class="automation-panel">
+      <section class="automation-card">
+        <h3>오늘의 운영 요약</h3>
+        <button id="copyDailySummary" class="automation-copy-button" type="button">요약 복사</button>
+        <button id="exportAirtableSync" class="automation-copy-button" type="button">Airtable 반영 JSON 내보내기</button>
+        <div class="automation-sync-note">체크한 항목 중 Airtable 반영 가능한 대상만 JSON으로 내보냅니다. 현재 반영 범위: 미연결 신청자의 프로그램 링크</div>
+        <div id="dailySummaryText" class="automation-summary-box"></div>
+      </section>
+      <section class="automation-card">
+        <h3>권장 액션</h3>
+        <ol class="automation-action-list">
+          <li>미연결 신청자 10건부터 프로그램 확인 연락을 진행하세요.</li><li>합격 후 미수료 2건은 담당 강사 기준으로 바로 확인하세요.</li><li>대기 상태 신청자 5건은 상태 확정 여부를 함께 점검하세요.</li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="two-column">
+      <section class="card">
+        <h2>프로그램별 퍼널</h2>
+        
+            <div class="program-row">
+              <div class="program-title">미연결</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>신청 10</span><div class="mini-track"><div class="mini-fill applied" style="width:100%"></div></div></div>
+                <div class="mini-bar"><span>합격 0</span><div class="mini-track"><div class="mini-fill accepted" style="width:0%"></div></div></div>
+                <div class="mini-bar"><span>수료 0</span><div class="mini-track"><div class="mini-fill completed" style="width:0%"></div></div></div>
+              </div>
+              <div class="program-rates">
+                <span>합격률 0.0%</span>
+                <span>수료율 0.0%</span>
+              </div>
+            </div>
+            
+            <div class="program-row">
+              <div class="program-title">AI 영상 생성 교육</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>신청 8</span><div class="mini-track"><div class="mini-fill applied" style="width:80%"></div></div></div>
+                <div class="mini-bar"><span>합격 8</span><div class="mini-track"><div class="mini-fill accepted" style="width:80%"></div></div></div>
+                <div class="mini-bar"><span>수료 7</span><div class="mini-track"><div class="mini-fill completed" style="width:70%"></div></div></div>
+              </div>
+              <div class="program-rates">
+                <span>합격률 100.0%</span>
+                <span>수료율 87.5%</span>
+              </div>
+            </div>
+            
+            <div class="program-row">
+              <div class="program-title">45+ 세대 인생 2막 과정</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>신청 7</span><div class="mini-track"><div class="mini-fill applied" style="width:70%"></div></div></div>
+                <div class="mini-bar"><span>합격 7</span><div class="mini-track"><div class="mini-fill accepted" style="width:70%"></div></div></div>
+                <div class="mini-bar"><span>수료 6</span><div class="mini-track"><div class="mini-fill completed" style="width:60%"></div></div></div>
+              </div>
+              <div class="program-rates">
+                <span>합격률 100.0%</span>
+                <span>수료율 85.7%</span>
+              </div>
+            </div>
+            
+            <div class="program-row">
+              <div class="program-title">MCP &amp; Vibe Coding</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>신청 7</span><div class="mini-track"><div class="mini-fill applied" style="width:70%"></div></div></div>
+                <div class="mini-bar"><span>합격 7</span><div class="mini-track"><div class="mini-fill accepted" style="width:70%"></div></div></div>
+                <div class="mini-bar"><span>수료 7</span><div class="mini-track"><div class="mini-fill completed" style="width:70%"></div></div></div>
+              </div>
+              <div class="program-rates">
+                <span>합격률 100.0%</span>
+                <span>수료율 100.0%</span>
+              </div>
+            </div>
+            
+            <div class="program-row">
+              <div class="program-title">1인 크리에이터 과정</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>신청 6</span><div class="mini-track"><div class="mini-fill applied" style="width:60%"></div></div></div>
+                <div class="mini-bar"><span>합격 5</span><div class="mini-track"><div class="mini-fill accepted" style="width:50%"></div></div></div>
+                <div class="mini-bar"><span>수료 6</span><div class="mini-track"><div class="mini-fill completed" style="width:60%"></div></div></div>
+              </div>
+              <div class="program-rates">
+                <span>합격률 83.3%</span>
+                <span>수료율 120.0%</span>
+              </div>
+            </div>
+            
+            <div class="program-row">
+              <div class="program-title">기업·공공기관 워크숍</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>신청 6</span><div class="mini-track"><div class="mini-fill applied" style="width:60%"></div></div></div>
+                <div class="mini-bar"><span>합격 6</span><div class="mini-track"><div class="mini-fill accepted" style="width:60%"></div></div></div>
+                <div class="mini-bar"><span>수료 6</span><div class="mini-track"><div class="mini-fill completed" style="width:60%"></div></div></div>
+              </div>
+              <div class="program-rates">
+                <span>합격률 100.0%</span>
+                <span>수료율 100.0%</span>
+              </div>
+            </div>
+            
+            <div class="program-row">
+              <div class="program-title">대학·교육기관 프로그램</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>신청 6</span><div class="mini-track"><div class="mini-fill applied" style="width:60%"></div></div></div>
+                <div class="mini-bar"><span>합격 6</span><div class="mini-track"><div class="mini-fill accepted" style="width:60%"></div></div></div>
+                <div class="mini-bar"><span>수료 6</span><div class="mini-track"><div class="mini-fill completed" style="width:60%"></div></div></div>
+              </div>
+              <div class="program-rates">
+                <span>합격률 100.0%</span>
+                <span>수료율 100.0%</span>
+              </div>
+            </div>
+            
+            <div class="program-row">
+              <div class="program-title">AI 워크플로우 컨설팅</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>신청 5</span><div class="mini-track"><div class="mini-fill applied" style="width:50%"></div></div></div>
+                <div class="mini-bar"><span>합격 5</span><div class="mini-track"><div class="mini-fill accepted" style="width:50%"></div></div></div>
+                <div class="mini-bar"><span>수료 5</span><div class="mini-track"><div class="mini-fill completed" style="width:50%"></div></div></div>
+              </div>
+              <div class="program-rates">
+                <span>합격률 100.0%</span>
+                <span>수료율 100.0%</span>
+              </div>
+            </div>
+            
+            <div class="program-row">
+              <div class="program-title">AI 이미지 생성 교육</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>신청 5</span><div class="mini-track"><div class="mini-fill applied" style="width:50%"></div></div></div>
+                <div class="mini-bar"><span>합격 5</span><div class="mini-track"><div class="mini-fill accepted" style="width:50%"></div></div></div>
+                <div class="mini-bar"><span>수료 5</span><div class="mini-track"><div class="mini-fill completed" style="width:50%"></div></div></div>
+              </div>
+              <div class="program-rates">
+                <span>합격률 100.0%</span>
+                <span>수료율 100.0%</span>
+              </div>
+            </div>
+            
+      </section>
+      <section class="card">
+        <h2>지금 확인할 운영 이슈</h2>
+        <div class="issue-panel-head">
+          <div class="issue-summary-grid">
+            <div class="issue-summary-card">
+              <div class="issue-summary-label">전체 대상</div>
+              <div id="issueSummaryTotal" class="issue-summary-value">0명</div>
+            </div>
+            <div class="issue-summary-card">
+              <div class="issue-summary-label">오늘 완료</div>
+              <div id="issueSummaryCompleted" class="issue-summary-value">0명</div>
+            </div>
+            <div class="issue-summary-card">
+              <div class="issue-summary-label">남은 대상</div>
+              <div id="issueSummaryRemaining" class="issue-summary-value">0명</div>
+            </div>
+            <div class="issue-summary-card">
+              <div class="issue-summary-label">진행 이슈</div>
+              <div id="issueSummaryActive" class="issue-summary-value">0건</div>
+            </div>
+          </div>
+          <div class="issue-toolbar">
+            <label class="issue-toggle">
+              <input id="hideCompletedTargets" type="checkbox">
+              <span>완료 항목 숨기기</span>
+            </label>
+          </div>
+        </div>
+        
+            <div class="issue-card is-collapsed" data-issue-card>
+              <div class="issue-top">
+                <div class="issue-title-group">
+                  <button class="issue-toggle-button" type="button" data-issue-toggle aria-label="상세 열기">⌄</button>
+                  <span class="priority priority-높음">높음</span>
+                  <strong>프로그램 미연결 신청자</strong>
+                  <span class="issue-count">10건</span>
+                  <span class="issue-progress" data-issue-index="0"></span>
+                </div>
+              </div>
+              <div class="issue-mini-note">신청자 레코드가 프로그램에 연결되지 않아 프로그램별 지표에서 빠집니다.</div>
+              <div class="issue-card-body">
+                <div class="issue-sort-basis">정렬 기준: 신뢰도 높은 순, 검토중 우선</div>
+                <div class="issue-actions"><button class="issue-copy-button" type="button" data-issue-index="0">템플릿</button><button class="issue-export-button" type="button" data-issue-index="0">CSV</button></div>
+                
+                
+              <div class="issue-targets">
+                <div class="issue-targets-label">확인 대상</div>
+                <div class="issue-target-list">
+                  
+        <div class="issue-target-item is-collapsed" data-target-id="오태양 | 확인 1순위 | 중앙대학교 | 010-3333-7890 | 상태 검토중 | 추정 프로그램 45+ 세대 인생 2막 과정 | 소속 기준 2/2명 | 신뢰도 높음">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="오태양 | 확인 1순위 | 중앙대학교 | 010-3333-7890 | 상태 검토중 | 추정 프로그램 45+ 세대 인생 2막 과정 | 소속 기준 2/2명 | 신뢰도 높음"><span class="issue-target-name">오태양</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 1순위</span><span class="issue-target-chip">중앙대학교</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-3333-7890</span><span class="issue-target-chip">상태 검토중</span><span class="issue-target-chip">추정 프로그램 45+ 세대 인생 2막 과정</span><span class="issue-target-chip">소속 기준 2/2명</span><span class="issue-target-chip">신뢰도 높음</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="오태양 | 확인 1순위 | 중앙대학교 | 010-3333-7890 | 상태 검토중 | 추정 프로그램 45+ 세대 인생 2막 과정 | 소속 기준 2/2명 | 신뢰도 높음">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="오태양 | 확인 1순위 | 중앙대학교 | 010-3333-7890 | 상태 검토중 | 추정 프로그램 45+ 세대 인생 2막 과정 | 소속 기준 2/2명 | 신뢰도 높음" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="박지민 | 확인 2순위 | 프리랜서 | 010-9012-5678 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="박지민 | 확인 2순위 | 프리랜서 | 010-9012-5678 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음"><span class="issue-target-name">박지민</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 2순위</span><span class="issue-target-chip">프리랜서</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-9012-5678</span><span class="issue-target-chip">상태 대기</span><span class="issue-target-chip">추정 프로그램 AI 이미지 생성 교육</span><span class="issue-target-chip">소속 기준 5/5명</span><span class="issue-target-chip">신뢰도 높음</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="박지민 | 확인 2순위 | 프리랜서 | 010-9012-5678 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="박지민 | 확인 2순위 | 프리랜서 | 010-9012-5678 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="윤미래 | 확인 3순위 | 프리랜서 | 010-7777-1234 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="윤미래 | 확인 3순위 | 프리랜서 | 010-7777-1234 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음"><span class="issue-target-name">윤미래</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 3순위</span><span class="issue-target-chip">프리랜서</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-7777-1234</span><span class="issue-target-chip">상태 대기</span><span class="issue-target-chip">추정 프로그램 AI 이미지 생성 교육</span><span class="issue-target-chip">소속 기준 5/5명</span><span class="issue-target-chip">신뢰도 높음</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="윤미래 | 확인 3순위 | 프리랜서 | 010-7777-1234 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="윤미래 | 확인 3순위 | 프리랜서 | 010-7777-1234 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="이나현 | 확인 4순위 | 스타트업 | 010-1111-3456 | 상태 검토중 | 추정 프로그램 1인 크리에이터 과정 | 소속 기준 2/3명 | 신뢰도 중간">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="이나현 | 확인 4순위 | 스타트업 | 010-1111-3456 | 상태 검토중 | 추정 프로그램 1인 크리에이터 과정 | 소속 기준 2/3명 | 신뢰도 중간"><span class="issue-target-name">이나현</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 4순위</span><span class="issue-target-chip">스타트업</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-1111-3456</span><span class="issue-target-chip">상태 검토중</span><span class="issue-target-chip">추정 프로그램 1인 크리에이터 과정</span><span class="issue-target-chip">소속 기준 2/3명</span><span class="issue-target-chip">신뢰도 중간</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="이나현 | 확인 4순위 | 스타트업 | 010-1111-3456 | 상태 검토중 | 추정 프로그램 1인 크리에이터 과정 | 소속 기준 2/3명 | 신뢰도 중간">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="이나현 | 확인 4순위 | 스타트업 | 010-1111-3456 | 상태 검토중 | 추정 프로그램 1인 크리에이터 과정 | 소속 기준 2/3명 | 신뢰도 중간" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="최수현 | 확인 5순위 | 고려대학교 | 010-2345-6789 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="최수현 | 확인 5순위 | 고려대학교 | 010-2345-6789 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음"><span class="issue-target-name">최수현</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 5순위</span><span class="issue-target-chip">고려대학교</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-2345-6789</span><span class="issue-target-chip">상태 검토중</span><span class="issue-target-chip">추정 불가</span><span class="issue-target-chip">소속 기준 데이터 없음</span><span class="issue-target-chip">신뢰도 낮음</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="최수현 | 확인 5순위 | 고려대학교 | 010-2345-6789 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="최수현 | 확인 5순위 | 고려대학교 | 010-2345-6789 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="한지민 | 확인 6순위 | 동국대학교 | 010-8888-5678 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="한지민 | 확인 6순위 | 동국대학교 | 010-8888-5678 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음"><span class="issue-target-name">한지민</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 6순위</span><span class="issue-target-chip">동국대학교</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-8888-5678</span><span class="issue-target-chip">상태 검토중</span><span class="issue-target-chip">추정 불가</span><span class="issue-target-chip">소속 기준 데이터 없음</span><span class="issue-target-chip">신뢰도 낮음</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="한지민 | 확인 6순위 | 동국대학교 | 010-8888-5678 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="한지민 | 확인 6순위 | 동국대학교 | 010-8888-5678 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="김대현 | 확인 7순위 | 삼성물산 | 010-5678-1234 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="김대현 | 확인 7순위 | 삼성물산 | 010-5678-1234 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음"><span class="issue-target-name">김대현</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 7순위</span><span class="issue-target-chip">삼성물산</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-5678-1234</span><span class="issue-target-chip">상태 검토중</span><span class="issue-target-chip">추정 불가</span><span class="issue-target-chip">소속 기준 데이터 없음</span><span class="issue-target-chip">신뢰도 낮음</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="김대현 | 확인 7순위 | 삼성물산 | 010-5678-1234 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="김대현 | 확인 7순위 | 삼성물산 | 010-5678-1234 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="이수진 | 확인 8순위 | 서울예술대학교 | 010-1234-7890 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="이수진 | 확인 8순위 | 서울예술대학교 | 010-1234-7890 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음"><span class="issue-target-name">이수진</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 8순위</span><span class="issue-target-chip">서울예술대학교</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-1234-7890</span><span class="issue-target-chip">상태 검토중</span><span class="issue-target-chip">추정 불가</span><span class="issue-target-chip">소속 기준 데이터 없음</span><span class="issue-target-chip">신뢰도 낮음</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="이수진 | 확인 8순위 | 서울예술대학교 | 010-1234-7890 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="이수진 | 확인 8순위 | 서울예술대학교 | 010-1234-7890 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="정민호 | 확인 9순위 | KT | 010-6789-1234 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="정민호 | 확인 9순위 | KT | 010-6789-1234 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음"><span class="issue-target-name">정민호</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 9순위</span><span class="issue-target-chip">KT</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-6789-1234</span><span class="issue-target-chip">상태 대기</span><span class="issue-target-chip">추정 불가</span><span class="issue-target-chip">소속 기준 데이터 없음</span><span class="issue-target-chip">신뢰도 낮음</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="정민호 | 확인 9순위 | KT | 010-6789-1234 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="정민호 | 확인 9순위 | KT | 010-6789-1234 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="장유진 | 확인 10순위 | 롱데그룹 | 010-4444-9012 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="장유진 | 확인 10순위 | 롱데그룹 | 010-4444-9012 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음"><span class="issue-target-name">장유진</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 10순위</span><span class="issue-target-chip">롱데그룹</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-4444-9012</span><span class="issue-target-chip">상태 대기</span><span class="issue-target-chip">추정 불가</span><span class="issue-target-chip">소속 기준 데이터 없음</span><span class="issue-target-chip">신뢰도 낮음</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="장유진 | 확인 10순위 | 롱데그룹 | 010-4444-9012 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="장유진 | 확인 10순위 | 롱데그룹 | 010-4444-9012 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+                </div>
+              </div>
+            
+              </div>
+            </div>
+            
+            <div class="issue-card is-collapsed" data-issue-card>
+              <div class="issue-top">
+                <div class="issue-title-group">
+                  <button class="issue-toggle-button" type="button" data-issue-toggle aria-label="상세 열기">⌄</button>
+                  <span class="priority priority-중간">중간</span>
+                  <strong>합격 후 수료 미처리</strong>
+                  <span class="issue-count">2건</span>
+                  <span class="issue-progress" data-issue-index="1"></span>
+                </div>
+              </div>
+              <div class="issue-mini-note">운영 중이거나 수료 처리가 누락된 참여자입니다.</div>
+              <div class="issue-card-body">
+                <div class="issue-sort-basis">정렬 기준: 담당 강사 있는 프로그램 우선</div>
+                <div class="issue-actions"><button class="issue-copy-button" type="button" data-issue-index="1">템플릿</button><button class="issue-export-button" type="button" data-issue-index="1">CSV</button></div>
+                
+              <div class="issue-targets">
+                <div class="issue-targets-label">프로그램/강사 묶음</div>
+                <div class="issue-target-list">
+                  
+        <div class="issue-target-item is-collapsed" data-target-id="45+ 세대 인생 2막 과정 | 확인 1순위 | 담당 강사 한지수 | 대상 1명 | 윤도현">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <div class="issue-target-name">45+ 세대 인생 2막 과정</div>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 1순위</span><span class="issue-target-chip">담당 강사 한지수</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">대상 1명</span><span class="issue-target-chip">윤도현</span></div>
+            
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="AI 영상 생성 교육 | 확인 2순위 | 담당 강사 박하늘 | 대상 1명 | 전소연">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <div class="issue-target-name">AI 영상 생성 교육</div>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 2순위</span><span class="issue-target-chip">담당 강사 박하늘</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">대상 1명</span><span class="issue-target-chip">전소연</span></div>
+            
+          </div>
+        </div>
+        
+                </div>
+              </div>
+            
+                
+              <div class="issue-targets">
+                <div class="issue-targets-label">확인 대상</div>
+                <div class="issue-target-list">
+                  
+        <div class="issue-target-item is-collapsed" data-target-id="윤도현 | 확인 1순위 | 네이버 | 010-9012-3456 | 45+ 세대 인생 2막 과정 | 수료 미수료">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="윤도현 | 확인 1순위 | 네이버 | 010-9012-3456 | 45+ 세대 인생 2막 과정 | 수료 미수료"><span class="issue-target-name">윤도현</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 1순위</span><span class="issue-target-chip">네이버</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-9012-3456</span><span class="issue-target-chip">45+ 세대 인생 2막 과정</span><span class="issue-target-chip">수료 미수료</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="윤도현 | 확인 1순위 | 네이버 | 010-9012-3456 | 45+ 세대 인생 2막 과정 | 수료 미수료">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="윤도현 | 확인 1순위 | 네이버 | 010-9012-3456 | 45+ 세대 인생 2막 과정 | 수료 미수료" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+        <div class="issue-target-item is-collapsed" data-target-id="전소연 | 확인 2순위 | MBC | 010-2345-6783 | AI 영상 생성 교육 | 수료 미수료">
+          <div class="issue-target-row">
+            <div class="issue-target-main">
+              <label class="issue-target-header"><input class="issue-target-checkbox" type="checkbox" data-target-id="전소연 | 확인 2순위 | MBC | 010-2345-6783 | AI 영상 생성 교육 | 수료 미수료"><span class="issue-target-name">전소연</span></label>
+              <div class="issue-target-meta"><span class="issue-target-chip">확인 2순위</span><span class="issue-target-chip">MBC</span></div>
+            </div>
+            <button class="issue-target-detail-toggle" type="button" data-target-detail-toggle>세부</button>
+          </div>
+          <div class="issue-target-detail-body">
+            <div class="issue-target-meta issue-target-meta-extra"><span class="issue-target-chip">010-2345-6783</span><span class="issue-target-chip">AI 영상 생성 교육</span><span class="issue-target-chip">수료 미수료</span></div>
+            
+            <div class="issue-target-controls">
+              <select class="issue-target-status" data-target-id="전소연 | 확인 2순위 | MBC | 010-2345-6783 | AI 영상 생성 교육 | 수료 미수료">
+                <option value="">실행 상태</option>
+                <option value="전화 완료">전화 완료</option>
+                <option value="문자 발송">문자 발송</option>
+                <option value="회신 대기">회신 대기</option>
+                <option value="확인 불가">확인 불가</option>
+              </select>
+              <input class="issue-target-note" type="text" data-target-id="전소연 | 확인 2순위 | MBC | 010-2345-6783 | AI 영상 생성 교육 | 수료 미수료" placeholder="처리 메모">
+            </div>
+              
+          </div>
+        </div>
+        
+                </div>
+              </div>
+            
+              </div>
+            </div>
+            
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>심사 상태 분포</h2>
+        
+            <div class="bar-row">
+              <div class="bar-head"><span>합격</span><strong>49명</strong></div>
+              <div class="bar-track"><div class="bar-fill blue" style="width:100%"></div></div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-head"><span>검토중</span><strong>6명</strong></div>
+              <div class="bar-track"><div class="bar-fill blue" style="width:12%"></div></div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-head"><span>대기</span><strong>5명</strong></div>
+              <div class="bar-track"><div class="bar-fill blue" style="width:10%"></div></div>
+            </div>
+            
+      </section>
+      <section class="card">
+        <h2>합격자 수료 현황</h2>
+        
+            <div class="bar-row">
+              <div class="bar-head"><span>수료</span><strong>47명</strong></div>
+              <div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div>
+            </div>
+            
+            <div class="bar-row">
+              <div class="bar-head"><span>미수료</span><strong>2명</strong></div>
+              <div class="bar-track"><div class="bar-fill green" style="width:8%"></div></div>
+            </div>
+            
+      </section>
+    </div>
+
+    <div class="two-column">
+      <section class="card">
+        <h2>강사진 배정 현황</h2>
+        <table>
+          <thead>
+            <tr><th>강사명</th><th>담당 수</th><th>담당 프로그램</th></tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>한지수</td>
+              <td>1</td>
+              <td>45+ 세대 인생 2막 과정</td>
+            </tr>
+            
+            <tr>
+              <td>김태양</td>
+              <td>1</td>
+              <td>AI 이미지 생성 교육</td>
+            </tr>
+            
+            <tr>
+              <td>강민호</td>
+              <td>1</td>
+              <td>기업·공공기관 워크숍</td>
+            </tr>
+            
+            <tr>
+              <td>박하늘</td>
+              <td>1</td>
+              <td>AI 영상 생성 교육</td>
+            </tr>
+            
+            <tr>
+              <td>최현우</td>
+              <td>1</td>
+              <td>MCP &amp; Vibe Coding</td>
+            </tr>
+            
+            <tr>
+              <td>정나래</td>
+              <td>1</td>
+              <td>대학·교육기관 프로그램</td>
+            </tr>
+            
+            <tr>
+              <td>이지은</td>
+              <td>1</td>
+              <td>AI 워크플로우 컨설팅</td>
+            </tr>
+            
+            <tr>
+              <td>윤소정</td>
+              <td>1</td>
+              <td>1인 크리에이터 과정</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </section>
+      <section class="card">
+        <h2>프로그램별 핵심 수치</h2>
+        <table>
+          <thead>
+            <tr><th>프로그램</th><th>신청</th><th>합격</th><th>수료</th><th>합격률</th><th>수료율</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>미연결</td><td>10</td><td>0</td><td>0</td><td>0.0%</td><td>0.0%</td></tr><tr><td>AI 영상 생성 교육</td><td>8</td><td>8</td><td>7</td><td>100.0%</td><td>87.5%</td></tr><tr><td>45+ 세대 인생 2막 과정</td><td>7</td><td>7</td><td>6</td><td>100.0%</td><td>85.7%</td></tr><tr><td>MCP &amp; Vibe Coding</td><td>7</td><td>7</td><td>7</td><td>100.0%</td><td>100.0%</td></tr><tr><td>1인 크리에이터 과정</td><td>6</td><td>5</td><td>6</td><td>83.3%</td><td>120.0%</td></tr><tr><td>기업·공공기관 워크숍</td><td>6</td><td>6</td><td>6</td><td>100.0%</td><td>100.0%</td></tr><tr><td>대학·교육기관 프로그램</td><td>6</td><td>6</td><td>6</td><td>100.0%</td><td>100.0%</td></tr><tr><td>AI 워크플로우 컨설팅</td><td>5</td><td>5</td><td>5</td><td>100.0%</td><td>100.0%</td></tr><tr><td>AI 이미지 생성 교육</td><td>5</td><td>5</td><td>5</td><td>100.0%</td><td>100.0%</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>신청자 탐색</h2>
+      <div class="filters">
+        <input id="keyword" type="text" placeholder="이름 또는 소속 검색">
+        <select id="programFilter">
+          <option value="">전체 프로그램</option>
+          <option value="1인 크리에이터 과정">1인 크리에이터 과정</option><option value="45+ 세대 인생 2막 과정">45+ 세대 인생 2막 과정</option><option value="AI 영상 생성 교육">AI 영상 생성 교육</option><option value="AI 워크플로우 컨설팅">AI 워크플로우 컨설팅</option><option value="AI 이미지 생성 교육">AI 이미지 생성 교육</option><option value="MCP &amp; Vibe Coding">MCP &amp; Vibe Coding</option><option value="기업·공공기관 워크숍">기업·공공기관 워크숍</option><option value="대학·교육기관 프로그램">대학·교육기관 프로그램</option><option value="미연결">미연결</option>
+        </select>
+        <select id="statusFilter">
+          <option value="">전체 상태</option>
+          <option value="검토중">검토중</option><option value="대기">대기</option><option value="합격">합격</option>
+        </select>
+      </div>
+      <table id="applicantTable">
+        <thead>
+          <tr><th>이름</th><th>소속</th><th>연락처</th><th>프로그램</th><th>상태</th><th>수료여부</th></tr>
+        </thead>
+        <tbody>
+          
+            <tr data-name="장서연" data-org="국민대학교" data-program="대학·교육기관 프로그램" data-status="합격">
+              <td>장서연</td>
+              <td>국민대학교</td>
+              <td>010-1234-5679</td>
+              <td>대학·교육기관 프로그램</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="장하린" data-org="연세대학교" data-program="대학·교육기관 프로그램" data-status="합격">
+              <td>장하린</td>
+              <td>연세대학교</td>
+              <td>010-3456-7893</td>
+              <td>대학·교육기관 프로그램</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="이하은" data-org="건국대학교" data-program="대학·교육기관 프로그램" data-status="합격">
+              <td>이하은</td>
+              <td>건국대학교</td>
+              <td>010-6789-0127</td>
+              <td>대학·교육기관 프로그램</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="임서현" data-org="연세대학교" data-program="대학·교육기관 프로그램" data-status="합격">
+              <td>임서현</td>
+              <td>연세대학교</td>
+              <td>010-6789-0128</td>
+              <td>대학·교육기관 프로그램</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="강지원" data-org="홍익대학교" data-program="대학·교육기관 프로그램" data-status="합격">
+              <td>강지원</td>
+              <td>홍익대학교</td>
+              <td>010-9012-3458</td>
+              <td>대학·교육기관 프로그램</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="조민수" data-org="홍익대학교" data-program="대학·교육기관 프로그램" data-status="합격">
+              <td>조민수</td>
+              <td>홍익대학교</td>
+              <td>010-3456-7895</td>
+              <td>대학·교육기관 프로그램</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="강민서" data-org="프리랜서" data-program="AI 이미지 생성 교육" data-status="합격">
+              <td>강민서</td>
+              <td>프리랜서</td>
+              <td>010-7890-1234</td>
+              <td>AI 이미지 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="한지민" data-org="동국대학교" data-program="미연결" data-status="검토중">
+              <td>한지민</td>
+              <td>동국대학교</td>
+              <td>010-8888-5678</td>
+              <td>미연결</td>
+              <td>검토중</td>
+              <td>미정</td>
+            </tr>
+            
+            <tr data-name="황민준" data-org="프리랜서" data-program="AI 이미지 생성 교육" data-status="합격">
+              <td>황민준</td>
+              <td>프리랜서</td>
+              <td>010-8901-2348</td>
+              <td>AI 이미지 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="박소윤" data-org="프리랜서" data-program="AI 이미지 생성 교육" data-status="합격">
+              <td>박소윤</td>
+              <td>프리랜서</td>
+              <td>010-8901-2349</td>
+              <td>AI 이미지 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="최서현" data-org="프리랜서" data-program="AI 이미지 생성 교육" data-status="합격">
+              <td>최서현</td>
+              <td>프리랜서</td>
+              <td>010-7890-1236</td>
+              <td>AI 이미지 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="백준혁" data-org="프리랜서" data-program="AI 이미지 생성 교육" data-status="합격">
+              <td>백준혁</td>
+              <td>프리랜서</td>
+              <td>010-7890-1235</td>
+              <td>AI 이미지 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="김아린" data-org="스타트업" data-program="AI 영상 생성 교육" data-status="합격">
+              <td>김아린</td>
+              <td>스타트업</td>
+              <td>010-5678-9014</td>
+              <td>AI 영상 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="권도윤" data-org="kbs" data-program="AI 영상 생성 교육" data-status="합격">
+              <td>권도윤</td>
+              <td>KBS</td>
+              <td>010-2345-6781</td>
+              <td>AI 영상 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="류나연" data-org="mbc" data-program="AI 영상 생성 교육" data-status="합격">
+              <td>류나연</td>
+              <td>MBC</td>
+              <td>010-8901-2346</td>
+              <td>AI 영상 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="최수현" data-org="고려대학교" data-program="미연결" data-status="검토중">
+              <td>최수현</td>
+              <td>고려대학교</td>
+              <td>010-2345-6789</td>
+              <td>미연결</td>
+              <td>검토중</td>
+              <td>미정</td>
+            </tr>
+            
+            <tr data-name="전소연" data-org="mbc" data-program="AI 영상 생성 교육" data-status="합격">
+              <td>전소연</td>
+              <td>MBC</td>
+              <td>010-2345-6783</td>
+              <td>AI 영상 생성 교육</td>
+              <td>합격</td>
+              <td>미수료</td>
+            </tr>
+            
+            <tr data-name="조예슬" data-org="cj enm" data-program="AI 영상 생성 교육" data-status="합격">
+              <td>조예슬</td>
+              <td>CJ ENM</td>
+              <td>010-1234-5681</td>
+              <td>AI 영상 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="조하은" data-org="cj enm" data-program="AI 영상 생성 교육" data-status="합격">
+              <td>조하은</td>
+              <td>CJ ENM</td>
+              <td>010-8901-2345</td>
+              <td>AI 영상 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="강예나" data-org="kbs" data-program="AI 영상 생성 교육" data-status="합격">
+              <td>강예나</td>
+              <td>KBS</td>
+              <td>010-2345-6784</td>
+              <td>AI 영상 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="한예원" data-org="스타트업" data-program="1인 크리에이터 과정" data-status="합격">
+              <td>한예원</td>
+              <td>스타트업</td>
+              <td>010-3456-7891</td>
+              <td>1인 크리에이터 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="박지민" data-org="프리랜서" data-program="미연결" data-status="대기">
+              <td>박지민</td>
+              <td>프리랜서</td>
+              <td>010-9012-5678</td>
+              <td>미연결</td>
+              <td>대기</td>
+              <td>미정</td>
+            </tr>
+            
+            <tr data-name="송민아" data-org="건국대학교" data-program="1인 크리에이터 과정" data-status="합격">
+              <td>송민아</td>
+              <td>건국대학교</td>
+              <td>010-1234-5680</td>
+              <td>1인 크리에이터 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="남지현" data-org="경희대학교" data-program="1인 크리에이터 과정" data-status="합격">
+              <td>남지현</td>
+              <td>경희대학교</td>
+              <td>010-3456-7892</td>
+              <td>1인 크리에이터 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="남도현" data-org="경희대학교" data-program="1인 크리에이터 과정" data-status="합격">
+              <td>남도현</td>
+              <td>경희대학교</td>
+              <td>010-5678-9016</td>
+              <td>1인 크리에이터 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="권나은" data-org="스타트업" data-program="1인 크리에이터 과정" data-status="대기">
+              <td>권나은</td>
+              <td>스타트업</td>
+              <td>010-4567-8905</td>
+              <td>1인 크리에이터 과정</td>
+              <td>대기</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="오태양" data-org="중앙대학교" data-program="미연결" data-status="검토중">
+              <td>오태양</td>
+              <td>중앙대학교</td>
+              <td>010-3333-7890</td>
+              <td>미연결</td>
+              <td>검토중</td>
+              <td>미정</td>
+            </tr>
+            
+            <tr data-name="이서윤" data-org="홍익대학교" data-program="1인 크리에이터 과정" data-status="합격">
+              <td>이서윤</td>
+              <td>홍익대학교</td>
+              <td>010-3456-7890</td>
+              <td>1인 크리에이터 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="임지우" data-org="lg전자" data-program="기업·공공기관 워크숍" data-status="합격">
+              <td>임지우</td>
+              <td>LG전자</td>
+              <td>010-2345-6780</td>
+              <td>기업·공공기관 워크숍</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="윤성민" data-org="lg전자" data-program="기업·공공기관 워크숍" data-status="합격">
+              <td>윤성민</td>
+              <td>LG전자</td>
+              <td>010-2345-6782</td>
+              <td>기업·공공기관 워크숍</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="박현우" data-org="네이버" data-program="기업·공공기관 워크숍" data-status="합격">
+              <td>박현우</td>
+              <td>네이버</td>
+              <td>010-6789-0125</td>
+              <td>기업·공공기관 워크숍</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="정민재" data-org="삼성전자" data-program="기업·공공기관 워크숍" data-status="합격">
+              <td>정민재</td>
+              <td>삼성전자</td>
+              <td>010-8901-2347</td>
+              <td>기업·공공기관 워크숍</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="박지호" data-org="삼성전자" data-program="기업·공공기관 워크숍" data-status="합격">
+              <td>박지호</td>
+              <td>삼성전자</td>
+              <td>010-4567-8901</td>
+              <td>기업·공공기관 워크숍</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="오민혁" data-org="현대자동차" data-program="기업·공공기관 워크숍" data-status="합격">
+              <td>오민혁</td>
+              <td>현대자동차</td>
+              <td>010-4567-8902</td>
+              <td>기업·공공기관 워크숍</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="임도경" data-org="카카오" data-program="AI 워크플로우 컨설팅" data-status="합격">
+              <td>임도경</td>
+              <td>카카오</td>
+              <td>010-4567-8904</td>
+              <td>AI 워크플로우 컨설팅</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="김대현" data-org="삼성물산" data-program="미연결" data-status="검토중">
+              <td>김대현</td>
+              <td>삼성물산</td>
+              <td>010-5678-1234</td>
+              <td>미연결</td>
+              <td>검토중</td>
+              <td>미정</td>
+            </tr>
+            
+            <tr data-name="최민지" data-org="삼성전자" data-program="AI 영상 생성 교육" data-status="합격">
+              <td>최민지</td>
+              <td>삼성전자</td>
+              <td>010-9012-3460</td>
+              <td>AI 영상 생성 교육</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="장준호" data-org="카카오" data-program="AI 워크플로우 컨설팅" data-status="합격">
+              <td>장준호</td>
+              <td>카카오</td>
+              <td>010-5678-9017</td>
+              <td>AI 워크플로우 컨설팅</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="김준혁" data-org="네이버" data-program="AI 워크플로우 컨설팅" data-status="합격">
+              <td>김준혁</td>
+              <td>네이버</td>
+              <td>010-7890-1238</td>
+              <td>AI 워크플로우 컨설팅</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="윤지수" data-org="lg전자" data-program="AI 워크플로우 컨설팅" data-status="합격">
+              <td>윤지수</td>
+              <td>LG전자</td>
+              <td>010-4567-8906</td>
+              <td>AI 워크플로우 컨설팅</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="황지안" data-org="sk텔레콤" data-program="AI 워크플로우 컨설팅" data-status="합격">
+              <td>황지안</td>
+              <td>SK텔레콤</td>
+              <td>010-6789-0124</td>
+              <td>AI 워크플로우 컨설팅</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="신채원" data-org="국민대학교" data-program="MCP &amp; Vibe Coding" data-status="합격">
+              <td>신채원</td>
+              <td>국민대학교</td>
+              <td>010-7890-1237</td>
+              <td>MCP &amp; Vibe Coding</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="이준서" data-org="성균관대학교" data-program="MCP &amp; Vibe Coding" data-status="합격">
+              <td>이준서</td>
+              <td>성균관대학교</td>
+              <td>010-4567-8903</td>
+              <td>MCP &amp; Vibe Coding</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="정서준" data-org="성균관대학교" data-program="MCP &amp; Vibe Coding" data-status="합격">
+              <td>정서준</td>
+              <td>성균관대학교</td>
+              <td>010-1234-5683</td>
+              <td>MCP &amp; Vibe Coding</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="한소희" data-org="서울대학교" data-program="MCP &amp; Vibe Coding" data-status="합격">
+              <td>한소희</td>
+              <td>서울대학교</td>
+              <td>010-5678-9015</td>
+              <td>MCP &amp; Vibe Coding</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="이수진" data-org="서울예술대학교" data-program="미연결" data-status="검토중">
+              <td>이수진</td>
+              <td>서울예술대학교</td>
+              <td>010-1234-7890</td>
+              <td>미연결</td>
+              <td>검토중</td>
+              <td>미정</td>
+            </tr>
+            
+            <tr data-name="김민준" data-org="서울대학교" data-program="MCP &amp; Vibe Coding" data-status="합격">
+              <td>김민준</td>
+              <td>서울대학교</td>
+              <td>010-2341-5678</td>
+              <td>MCP &amp; Vibe Coding</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="오준영" data-org="sk텔레콤" data-program="MCP &amp; Vibe Coding" data-status="합격">
+              <td>오준영</td>
+              <td>SK텔레콤</td>
+              <td>010-6789-0126</td>
+              <td>MCP &amp; Vibe Coding</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="류지호" data-org="한양대학교" data-program="MCP &amp; Vibe Coding" data-status="합격">
+              <td>류지호</td>
+              <td>한양대학교</td>
+              <td>010-1234-5682</td>
+              <td>MCP &amp; Vibe Coding</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="신수빈" data-org="중앙대학교" data-program="45+ 세대 인생 2막 과정" data-status="합격">
+              <td>신수빈</td>
+              <td>중앙대학교</td>
+              <td>010-5678-9013</td>
+              <td>45+ 세대 인생 2막 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="전하늘" data-org="한양대학교" data-program="45+ 세대 인생 2막 과정" data-status="합격">
+              <td>전하늘</td>
+              <td>한양대학교</td>
+              <td>010-9012-3457</td>
+              <td>45+ 세대 인생 2막 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="이나현" data-org="스타트업" data-program="미연결" data-status="검토중">
+              <td>이나현</td>
+              <td>스타트업</td>
+              <td>010-1111-3456</td>
+              <td>미연결</td>
+              <td>검토중</td>
+              <td>미정</td>
+            </tr>
+            
+            <tr data-name="송현준" data-org="중앙대학교" data-program="45+ 세대 인생 2막 과정" data-status="합격">
+              <td>송현준</td>
+              <td>중앙대학교</td>
+              <td>010-3456-7894</td>
+              <td>45+ 세대 인생 2막 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="백서아" data-org="현대자동차" data-program="45+ 세대 인생 2막 과정" data-status="합격">
+              <td>백서아</td>
+              <td>현대자동차</td>
+              <td>010-9012-3459</td>
+              <td>45+ 세대 인생 2막 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="정수현" data-org="연세대학교" data-program="45+ 세대 인생 2막 과정" data-status="합격">
+              <td>정수현</td>
+              <td>연세대학교</td>
+              <td>010-6789-0123</td>
+              <td>45+ 세대 인생 2막 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="최예진" data-org="카카오" data-program="45+ 세대 인생 2막 과정" data-status="합격">
+              <td>최예진</td>
+              <td>카카오</td>
+              <td>010-5678-9012</td>
+              <td>45+ 세대 인생 2막 과정</td>
+              <td>합격</td>
+              <td>수료</td>
+            </tr>
+            
+            <tr data-name="장유진" data-org="롱데그룹" data-program="미연결" data-status="대기">
+              <td>장유진</td>
+              <td>롱데그룹</td>
+              <td>010-4444-9012</td>
+              <td>미연결</td>
+              <td>대기</td>
+              <td>미정</td>
+            </tr>
+            
+            <tr data-name="정민호" data-org="kt" data-program="미연결" data-status="대기">
+              <td>정민호</td>
+              <td>KT</td>
+              <td>010-6789-1234</td>
+              <td>미연결</td>
+              <td>대기</td>
+              <td>미정</td>
+            </tr>
+            
+            <tr data-name="윤도현" data-org="네이버" data-program="45+ 세대 인생 2막 과정" data-status="합격">
+              <td>윤도현</td>
+              <td>네이버</td>
+              <td>010-9012-3456</td>
+              <td>45+ 세대 인생 2막 과정</td>
+              <td>합격</td>
+              <td>미수료</td>
+            </tr>
+            
+            <tr data-name="윤미래" data-org="프리랜서" data-program="미연결" data-status="대기">
+              <td>윤미래</td>
+              <td>프리랜서</td>
+              <td>010-7777-1234</td>
+              <td>미연결</td>
+              <td>대기</td>
+              <td>미정</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <div id="resultCount" class="footer-note">현재 표시: 60명 / 전체 60명</div>
+    </section>
+  </div>
+
+  <script>
+    const actionItems = [{"priority": "높음", "title": "프로그램 미연결 신청자", "count": 10, "description": "신청자 레코드가 프로그램에 연결되지 않아 프로그램별 지표에서 빠집니다.", "sort_basis": "신뢰도 높은 순, 검토중 우선", "targets_label": "확인 대상", "targets": [{"id": "오태양 | 확인 1순위 | 중앙대학교 | 010-3333-7890 | 상태 검토중 | 추정 프로그램 45+ 세대 인생 2막 과정 | 소속 기준 2/2명 | 신뢰도 높음", "title": "오태양", "details": ["확인 1순위", "중앙대학교", "010-3333-7890", "상태 검토중", "추정 프로그램 45+ 세대 인생 2막 과정", "소속 기준 2/2명", "신뢰도 높음"], "airtable": {"table_key": "applicants", "record_id": "recTSl53CjritKFtt"}, "sync": {"type": "link_program", "table_key": "applicants", "record_id": "recTSl53CjritKFtt", "field_name": "교육프로그램", "program_name": "45+ 세대 인생 2막 과정", "program_record_id": "recwZcmGNfSBt6lNb", "applicant_name": "오태양"}}, {"id": "박지민 | 확인 2순위 | 프리랜서 | 010-9012-5678 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음", "title": "박지민", "details": ["확인 2순위", "프리랜서", "010-9012-5678", "상태 대기", "추정 프로그램 AI 이미지 생성 교육", "소속 기준 5/5명", "신뢰도 높음"], "airtable": {"table_key": "applicants", "record_id": "recL9rWmno9QL9qeP"}, "sync": {"type": "link_program", "table_key": "applicants", "record_id": "recL9rWmno9QL9qeP", "field_name": "교육프로그램", "program_name": "AI 이미지 생성 교육", "program_record_id": "recfkdmJGcJ2M7PMi", "applicant_name": "박지민"}}, {"id": "윤미래 | 확인 3순위 | 프리랜서 | 010-7777-1234 | 상태 대기 | 추정 프로그램 AI 이미지 생성 교육 | 소속 기준 5/5명 | 신뢰도 높음", "title": "윤미래", "details": ["확인 3순위", "프리랜서", "010-7777-1234", "상태 대기", "추정 프로그램 AI 이미지 생성 교육", "소속 기준 5/5명", "신뢰도 높음"], "airtable": {"table_key": "applicants", "record_id": "reczFxkGYTqRIPgwr"}, "sync": {"type": "link_program", "table_key": "applicants", "record_id": "reczFxkGYTqRIPgwr", "field_name": "교육프로그램", "program_name": "AI 이미지 생성 교육", "program_record_id": "recfkdmJGcJ2M7PMi", "applicant_name": "윤미래"}}, {"id": "이나현 | 확인 4순위 | 스타트업 | 010-1111-3456 | 상태 검토중 | 추정 프로그램 1인 크리에이터 과정 | 소속 기준 2/3명 | 신뢰도 중간", "title": "이나현", "details": ["확인 4순위", "스타트업", "010-1111-3456", "상태 검토중", "추정 프로그램 1인 크리에이터 과정", "소속 기준 2/3명", "신뢰도 중간"], "airtable": {"table_key": "applicants", "record_id": "recrNnWbGlBZCrDVa"}, "sync": {"type": "link_program", "table_key": "applicants", "record_id": "recrNnWbGlBZCrDVa", "field_name": "교육프로그램", "program_name": "1인 크리에이터 과정", "program_record_id": "reca24fQncXC8A3mT", "applicant_name": "이나현"}}, {"id": "최수현 | 확인 5순위 | 고려대학교 | 010-2345-6789 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음", "title": "최수현", "details": ["확인 5순위", "고려대학교", "010-2345-6789", "상태 검토중", "추정 불가", "소속 기준 데이터 없음", "신뢰도 낮음"], "airtable": {"table_key": "applicants", "record_id": "recFt1rYHMWIFdO3k"}}, {"id": "한지민 | 확인 6순위 | 동국대학교 | 010-8888-5678 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음", "title": "한지민", "details": ["확인 6순위", "동국대학교", "010-8888-5678", "상태 검토중", "추정 불가", "소속 기준 데이터 없음", "신뢰도 낮음"], "airtable": {"table_key": "applicants", "record_id": "rec9jlekZl5t0Iuoz"}}, {"id": "김대현 | 확인 7순위 | 삼성물산 | 010-5678-1234 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음", "title": "김대현", "details": ["확인 7순위", "삼성물산", "010-5678-1234", "상태 검토중", "추정 불가", "소속 기준 데이터 없음", "신뢰도 낮음"], "airtable": {"table_key": "applicants", "record_id": "recc1tBWEtRtU6FdC"}}, {"id": "이수진 | 확인 8순위 | 서울예술대학교 | 010-1234-7890 | 상태 검토중 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음", "title": "이수진", "details": ["확인 8순위", "서울예술대학교", "010-1234-7890", "상태 검토중", "추정 불가", "소속 기준 데이터 없음", "신뢰도 낮음"], "airtable": {"table_key": "applicants", "record_id": "recjFxUpAxNSYSAXC"}}, {"id": "정민호 | 확인 9순위 | KT | 010-6789-1234 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음", "title": "정민호", "details": ["확인 9순위", "KT", "010-6789-1234", "상태 대기", "추정 불가", "소속 기준 데이터 없음", "신뢰도 낮음"], "airtable": {"table_key": "applicants", "record_id": "recx2TdMhB08k5RsU"}}, {"id": "장유진 | 확인 10순위 | 롱데그룹 | 010-4444-9012 | 상태 대기 | 추정 불가 | 소속 기준 데이터 없음 | 신뢰도 낮음", "title": "장유진", "details": ["확인 10순위", "롱데그룹", "010-4444-9012", "상태 대기", "추정 불가", "소속 기준 데이터 없음", "신뢰도 낮음"], "airtable": {"table_key": "applicants", "record_id": "recx1iSkAqJE6bJNS"}}]}, {"priority": "중간", "title": "합격 후 수료 미처리", "count": 2, "description": "운영 중이거나 수료 처리가 누락된 참여자입니다.", "sort_basis": "담당 강사 있는 프로그램 우선", "groups_label": "프로그램/강사 묶음", "groups": [{"id": "45+ 세대 인생 2막 과정 | 확인 1순위 | 담당 강사 한지수 | 대상 1명 | 윤도현", "title": "45+ 세대 인생 2막 과정", "details": ["확인 1순위", "담당 강사 한지수", "대상 1명", "윤도현"]}, {"id": "AI 영상 생성 교육 | 확인 2순위 | 담당 강사 박하늘 | 대상 1명 | 전소연", "title": "AI 영상 생성 교육", "details": ["확인 2순위", "담당 강사 박하늘", "대상 1명", "전소연"]}], "targets_label": "확인 대상", "targets": [{"id": "윤도현 | 확인 1순위 | 네이버 | 010-9012-3456 | 45+ 세대 인생 2막 과정 | 수료 미수료", "title": "윤도현", "details": ["확인 1순위", "네이버", "010-9012-3456", "45+ 세대 인생 2막 과정", "수료 미수료"], "airtable": {"table_key": "applicants", "record_id": "recyF0SKoxxRUArVR"}}, {"id": "전소연 | 확인 2순위 | MBC | 010-2345-6783 | AI 영상 생성 교육 | 수료 미수료", "title": "전소연", "details": ["확인 2순위", "MBC", "010-2345-6783", "AI 영상 생성 교육", "수료 미수료"], "airtable": {"table_key": "applicants", "record_id": "recIg5FazXrOCTsi7"}}]}];
+    const recommendedActions = ["미연결 신청자 10건부터 프로그램 확인 연락을 진행하세요.", "합격 후 미수료 2건은 담당 강사 기준으로 바로 확인하세요.", "대기 상태 신청자 5건은 상태 확정 여부를 함께 점검하세요."];
+    const airtableBaseId = "appw7KqWDQbhfmMz6";
+    const airtableSyncConfig = {};
+    const programChartData = {"labels": ["미연결", "AI 영상 생성 교육", "45+ 세대 인생 2막 과정", "MCP & Vibe Coding", "1인 크리에이터 과정", "기업·공공기관 워크숍"], "applied": [10, 8, 7, 7, 6, 6], "accepted": [0, 8, 7, 7, 5, 6], "completed": [0, 7, 6, 7, 6, 6]};
+    const statusChartData = {"labels": ["합격", "검토중", "대기"], "values": [49, 6, 5]};
+    const issueChartData = {"labels": ["프로그램 미연결 신청자", "합격 후 수료 미처리"], "values": [10, 2]};
+    const applicantsData = [{"name": "장서연", "org": "국민대학교", "program": "대학·교육기관 프로그램", "status": "합격", "completion": "수료"}, {"name": "장하린", "org": "연세대학교", "program": "대학·교육기관 프로그램", "status": "합격", "completion": "수료"}, {"name": "이하은", "org": "건국대학교", "program": "대학·교육기관 프로그램", "status": "합격", "completion": "수료"}, {"name": "임서현", "org": "연세대학교", "program": "대학·교육기관 프로그램", "status": "합격", "completion": "수료"}, {"name": "강지원", "org": "홍익대학교", "program": "대학·교육기관 프로그램", "status": "합격", "completion": "수료"}, {"name": "조민수", "org": "홍익대학교", "program": "대학·교육기관 프로그램", "status": "합격", "completion": "수료"}, {"name": "강민서", "org": "프리랜서", "program": "AI 이미지 생성 교육", "status": "합격", "completion": "수료"}, {"name": "한지민", "org": "동국대학교", "program": "미연결", "status": "검토중", "completion": "미정"}, {"name": "황민준", "org": "프리랜서", "program": "AI 이미지 생성 교육", "status": "합격", "completion": "수료"}, {"name": "박소윤", "org": "프리랜서", "program": "AI 이미지 생성 교육", "status": "합격", "completion": "수료"}, {"name": "최서현", "org": "프리랜서", "program": "AI 이미지 생성 교육", "status": "합격", "completion": "수료"}, {"name": "백준혁", "org": "프리랜서", "program": "AI 이미지 생성 교육", "status": "합격", "completion": "수료"}, {"name": "김아린", "org": "스타트업", "program": "AI 영상 생성 교육", "status": "합격", "completion": "수료"}, {"name": "권도윤", "org": "KBS", "program": "AI 영상 생성 교육", "status": "합격", "completion": "수료"}, {"name": "류나연", "org": "MBC", "program": "AI 영상 생성 교육", "status": "합격", "completion": "수료"}, {"name": "최수현", "org": "고려대학교", "program": "미연결", "status": "검토중", "completion": "미정"}, {"name": "전소연", "org": "MBC", "program": "AI 영상 생성 교육", "status": "합격", "completion": "미수료"}, {"name": "조예슬", "org": "CJ ENM", "program": "AI 영상 생성 교육", "status": "합격", "completion": "수료"}, {"name": "조하은", "org": "CJ ENM", "program": "AI 영상 생성 교육", "status": "합격", "completion": "수료"}, {"name": "강예나", "org": "KBS", "program": "AI 영상 생성 교육", "status": "합격", "completion": "수료"}, {"name": "한예원", "org": "스타트업", "program": "1인 크리에이터 과정", "status": "합격", "completion": "수료"}, {"name": "박지민", "org": "프리랜서", "program": "미연결", "status": "대기", "completion": "미정"}, {"name": "송민아", "org": "건국대학교", "program": "1인 크리에이터 과정", "status": "합격", "completion": "수료"}, {"name": "남지현", "org": "경희대학교", "program": "1인 크리에이터 과정", "status": "합격", "completion": "수료"}, {"name": "남도현", "org": "경희대학교", "program": "1인 크리에이터 과정", "status": "합격", "completion": "수료"}, {"name": "권나은", "org": "스타트업", "program": "1인 크리에이터 과정", "status": "대기", "completion": "수료"}, {"name": "오태양", "org": "중앙대학교", "program": "미연결", "status": "검토중", "completion": "미정"}, {"name": "이서윤", "org": "홍익대학교", "program": "1인 크리에이터 과정", "status": "합격", "completion": "수료"}, {"name": "임지우", "org": "LG전자", "program": "기업·공공기관 워크숍", "status": "합격", "completion": "수료"}, {"name": "윤성민", "org": "LG전자", "program": "기업·공공기관 워크숍", "status": "합격", "completion": "수료"}, {"name": "박현우", "org": "네이버", "program": "기업·공공기관 워크숍", "status": "합격", "completion": "수료"}, {"name": "정민재", "org": "삼성전자", "program": "기업·공공기관 워크숍", "status": "합격", "completion": "수료"}, {"name": "박지호", "org": "삼성전자", "program": "기업·공공기관 워크숍", "status": "합격", "completion": "수료"}, {"name": "오민혁", "org": "현대자동차", "program": "기업·공공기관 워크숍", "status": "합격", "completion": "수료"}, {"name": "임도경", "org": "카카오", "program": "AI 워크플로우 컨설팅", "status": "합격", "completion": "수료"}, {"name": "김대현", "org": "삼성물산", "program": "미연결", "status": "검토중", "completion": "미정"}, {"name": "최민지", "org": "삼성전자", "program": "AI 영상 생성 교육", "status": "합격", "completion": "수료"}, {"name": "장준호", "org": "카카오", "program": "AI 워크플로우 컨설팅", "status": "합격", "completion": "수료"}, {"name": "김준혁", "org": "네이버", "program": "AI 워크플로우 컨설팅", "status": "합격", "completion": "수료"}, {"name": "윤지수", "org": "LG전자", "program": "AI 워크플로우 컨설팅", "status": "합격", "completion": "수료"}, {"name": "황지안", "org": "SK텔레콤", "program": "AI 워크플로우 컨설팅", "status": "합격", "completion": "수료"}, {"name": "신채원", "org": "국민대학교", "program": "MCP & Vibe Coding", "status": "합격", "completion": "수료"}, {"name": "이준서", "org": "성균관대학교", "program": "MCP & Vibe Coding", "status": "합격", "completion": "수료"}, {"name": "정서준", "org": "성균관대학교", "program": "MCP & Vibe Coding", "status": "합격", "completion": "수료"}, {"name": "한소희", "org": "서울대학교", "program": "MCP & Vibe Coding", "status": "합격", "completion": "수료"}, {"name": "이수진", "org": "서울예술대학교", "program": "미연결", "status": "검토중", "completion": "미정"}, {"name": "김민준", "org": "서울대학교", "program": "MCP & Vibe Coding", "status": "합격", "completion": "수료"}, {"name": "오준영", "org": "SK텔레콤", "program": "MCP & Vibe Coding", "status": "합격", "completion": "수료"}, {"name": "류지호", "org": "한양대학교", "program": "MCP & Vibe Coding", "status": "합격", "completion": "수료"}, {"name": "신수빈", "org": "중앙대학교", "program": "45+ 세대 인생 2막 과정", "status": "합격", "completion": "수료"}, {"name": "전하늘", "org": "한양대학교", "program": "45+ 세대 인생 2막 과정", "status": "합격", "completion": "수료"}, {"name": "이나현", "org": "스타트업", "program": "미연결", "status": "검토중", "completion": "미정"}, {"name": "송현준", "org": "중앙대학교", "program": "45+ 세대 인생 2막 과정", "status": "합격", "completion": "수료"}, {"name": "백서아", "org": "현대자동차", "program": "45+ 세대 인생 2막 과정", "status": "합격", "completion": "수료"}, {"name": "정수현", "org": "연세대학교", "program": "45+ 세대 인생 2막 과정", "status": "합격", "completion": "수료"}, {"name": "최예진", "org": "카카오", "program": "45+ 세대 인생 2막 과정", "status": "합격", "completion": "수료"}, {"name": "장유진", "org": "롱데그룹", "program": "미연결", "status": "대기", "completion": "미정"}, {"name": "정민호", "org": "KT", "program": "미연결", "status": "대기", "completion": "미정"}, {"name": "윤도현", "org": "네이버", "program": "45+ 세대 인생 2막 과정", "status": "합격", "completion": "미수료"}, {"name": "윤미래", "org": "프리랜서", "program": "미연결", "status": "대기", "completion": "미정"}];
+    const issueCompletionStorageKey = "creative-issue-completion-v1";
+    const issueHideCompletedStorageKey = "creative-issue-hide-complete-v1";
+    const issueExecutionStorageKey = "creative-issue-execution-v1";
+    const keywordEl = document.getElementById("keyword");
+    const programEl = document.getElementById("programFilter");
+    const statusEl = document.getElementById("statusFilter");
+    const rows = Array.from(document.querySelectorAll("#applicantTable tbody tr"));
+    const resultCount = document.getElementById("resultCount");
+    const hideCompletedToggle = document.getElementById("hideCompletedTargets");
+    const copyDailySummaryButton = document.getElementById("copyDailySummary");
+    const exportAirtableSyncButton = document.getElementById("exportAirtableSync");
+    const dailySummaryText = document.getElementById("dailySummaryText");
+    const programChartSummary = document.getElementById("programChartSummary");
+    const statusChartSummary = document.getElementById("statusChartSummary");
+    const issueChartSummary = document.getElementById("issueChartSummary");
+    const issueSummaryTotal = document.getElementById("issueSummaryTotal");
+    const issueSummaryCompleted = document.getElementById("issueSummaryCompleted");
+    const issueSummaryRemaining = document.getElementById("issueSummaryRemaining");
+    const issueSummaryActive = document.getElementById("issueSummaryActive");
+    const progressElements = Array.from(document.querySelectorAll(".issue-progress"));
+    const targetCheckboxes = Array.from(document.querySelectorAll(".issue-target-checkbox"));
+    const targetStatusSelects = Array.from(document.querySelectorAll(".issue-target-status"));
+    const targetNoteInputs = Array.from(document.querySelectorAll(".issue-target-note"));
+    const targetDetailToggleButtons = Array.from(document.querySelectorAll("[data-target-detail-toggle]"));
+    const copyButtons = Array.from(document.querySelectorAll(".issue-copy-button"));
+    const exportButtons = Array.from(document.querySelectorAll(".issue-export-button"));
+    const issueToggleButtons = Array.from(document.querySelectorAll("[data-issue-toggle]"));
+    const chartInstances = {};
+    const completionState = JSON.parse(localStorage.getItem(issueCompletionStorageKey) || "{}");
+    const hideCompletedState = localStorage.getItem(issueHideCompletedStorageKey) === "1";
+    const executionState = JSON.parse(localStorage.getItem(issueExecutionStorageKey) || "{}");
+
+    function getFilteredApplicants() {
+      const keyword = keywordEl.value.trim().toLowerCase();
+      const program = programEl.value;
+      const status = statusEl.value;
+
+      return applicantsData.filter((applicant) => {
+        const name = String(applicant.name || "").toLowerCase();
+        const org = String(applicant.org || "").toLowerCase();
+        const matchesKeyword = !keyword || name.includes(keyword) || org.includes(keyword);
+        const matchesProgram = !program || applicant.program === program;
+        const matchesStatus = !status || applicant.status === status;
+        return matchesKeyword && matchesProgram && matchesStatus;
+      });
+    }
+
+    function applyFilters() {
+      const filteredApplicants = getFilteredApplicants();
+      const visibleKeys = new Set(
+        filteredApplicants.map((applicant) => `${applicant.name}|${applicant.org}|${applicant.program}|${applicant.status}|${applicant.completion}`)
+      );
+
+      let visible = 0;
+      rows.forEach((row) => {
+        const rowKey = `${row.children[0]?.textContent || ""}|${row.children[1]?.textContent || ""}|${row.children[3]?.textContent || ""}|${row.children[4]?.textContent || ""}|${row.children[5]?.textContent || ""}`;
+        const show = visibleKeys.has(rowKey);
+        row.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+
+      resultCount.textContent = `현재 표시: ${visible}명 / 전체 60명`;
+      updateCharts(filteredApplicants);
+    }
+
+    keywordEl.addEventListener("input", applyFilters);
+    programEl.addEventListener("change", applyFilters);
+    statusEl.addEventListener("change", applyFilters);
+
+    function csvEscape(value) {
+      const text = String(value ?? "");
+      return `"${text.replace(/"/g, '""')}"`;
+    }
+
+    function sanitizeFileName(name) {
+      return name.replace(/[\\/:*?"<>|]/g, "-").replace(/\s+/g, "_");
+    }
+
+    function buildOperationalSyncAction(target, exportedAt) {
+      if (!target || typeof target !== "object" || !target.airtable) {
+        return null;
+      }
+
+      const targetState = executionState[target.id];
+      const fields = {};
+
+      if (
+        airtableSyncConfig.status_field &&
+        targetState &&
+        Object.prototype.hasOwnProperty.call(targetState, "status")
+      ) {
+        fields[airtableSyncConfig.status_field] = targetState.status || null;
+      }
+      if (
+        airtableSyncConfig.note_field &&
+        targetState &&
+        Object.prototype.hasOwnProperty.call(targetState, "note")
+      ) {
+        fields[airtableSyncConfig.note_field] = targetState.note || "";
+      }
+      if (airtableSyncConfig.completed_field) {
+        fields[airtableSyncConfig.completed_field] = true;
+      }
+      if (airtableSyncConfig.processed_at_field) {
+        fields[airtableSyncConfig.processed_at_field] = exportedAt;
+      }
+
+      if (!Object.keys(fields).length) {
+        return null;
+      }
+
+      return {
+        type: "update_fields",
+        table_key: target.airtable.table_key,
+        record_id: target.airtable.record_id,
+        applicant_name: target.title || "",
+        fields,
+      };
+    }
+
+    function getSelectedSyncActions() {
+      const exportedAt = new Date().toISOString();
+      const actions = [];
+      actionItems.forEach((issue) => {
+        (issue.targets || []).forEach((target) => {
+          if (!target || typeof target !== "object" || !completionState[target.id]) {
+            return;
+          }
+          if (target.sync) {
+            actions.push(target.sync);
+          }
+          const operationalAction = buildOperationalSyncAction(target, exportedAt);
+          if (operationalAction) {
+            actions.push(operationalAction);
+          }
+        });
+      });
+      return actions;
+    }
+
+    function persistCompletionState() {
+      localStorage.setItem(issueCompletionStorageKey, JSON.stringify(completionState));
+    }
+
+    function persistHideCompletedState(enabled) {
+      localStorage.setItem(issueHideCompletedStorageKey, enabled ? "1" : "0");
+    }
+
+    function persistExecutionState() {
+      localStorage.setItem(issueExecutionStorageKey, JSON.stringify(executionState));
+    }
+
+    function getIssueTargetIds(issue) {
+      return (issue.targets || [])
+        .map((target) => (typeof target === "object" && target ? target.id : ""))
+        .filter(Boolean);
+    }
+
+    function buildDailySummaryText() {
+      return [
+        "오늘의 운영 요약",
+        `- 전체 대상: ${issueSummaryTotal.textContent}`,
+        `- 오늘 완료: ${issueSummaryCompleted.textContent}`,
+        `- 남은 대상: ${issueSummaryRemaining.textContent}`,
+        `- 진행 이슈: ${issueSummaryActive.textContent}`,
+        "",
+        "권장 액션",
+        ...recommendedActions.map((action, index) => `${index + 1}. ${action}`),
+      ].join("\n");
+    }
+
+    function buildProgramMetrics(filteredApplicants) {
+      const statsMap = new Map();
+      filteredApplicants.forEach((applicant) => {
+        const key = applicant.program || "미연결";
+        if (!statsMap.has(key)) {
+          statsMap.set(key, { label: key, applied: 0, accepted: 0, completed: 0 });
+        }
+        const item = statsMap.get(key);
+        item.applied += 1;
+        if (applicant.status === "합격") {
+          item.accepted += 1;
+        }
+        if (applicant.completion === "수료") {
+          item.completed += 1;
+        }
+      });
+      return Array.from(statsMap.values())
+        .sort((a, b) => b.applied - a.applied || a.label.localeCompare(b.label))
+        .slice(0, 6);
+    }
+
+    function buildStatusMetrics(filteredApplicants) {
+      const counts = new Map();
+      filteredApplicants.forEach((applicant) => {
+        const key = applicant.status || "미정";
+        counts.set(key, (counts.get(key) || 0) + 1);
+      });
+      return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+    }
+
+    function renderSummaryBox(container, items) {
+      if (!container) {
+        return;
+      }
+      container.innerHTML = items
+        .map(
+          (item) => `
+            <div class="chart-stat">
+              <div class="chart-stat-label">${item.label}</div>
+              <div class="chart-stat-value">${item.value}</div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function updateCharts(filteredApplicants) {
+      if (typeof Chart === "undefined") {
+        return;
+      }
+
+      const totalApplicants = filteredApplicants.length;
+      const filteredPrograms = buildProgramMetrics(filteredApplicants);
+      const filteredStatuses = buildStatusMetrics(filteredApplicants);
+      const acceptedCount = filteredApplicants.filter((item) => item.status === "합격").length;
+      const completedCount = filteredApplicants.filter((item) => item.completion === "수료").length;
+
+      if (chartInstances.programOverviewChart) {
+        chartInstances.programOverviewChart.data.labels = filteredPrograms.map((item) => item.label);
+        chartInstances.programOverviewChart.data.datasets[0].data = filteredPrograms.map((item) => item.applied);
+        chartInstances.programOverviewChart.data.datasets[1].data = filteredPrograms.map((item) => item.accepted);
+        chartInstances.programOverviewChart.data.datasets[2].data = filteredPrograms.map((item) => item.completed);
+        chartInstances.programOverviewChart.update();
+      }
+
+      if (chartInstances.statusDistributionChart) {
+        chartInstances.statusDistributionChart.data.labels = filteredStatuses.map((item) => item[0]);
+        chartInstances.statusDistributionChart.data.datasets[0].data = filteredStatuses.map((item) => item[1]);
+        chartInstances.statusDistributionChart.update();
+      }
+
+      renderSummaryBox(programChartSummary, [
+        { label: "필터 대상", value: `${totalApplicants}명` },
+        { label: "합격률", value: totalApplicants ? `${((acceptedCount / totalApplicants) * 100).toFixed(1)}%` : "-" },
+        { label: "수료율", value: acceptedCount ? `${((completedCount / acceptedCount) * 100).toFixed(1)}%` : "-" },
+      ]);
+
+      const topStatus = filteredStatuses[0];
+      renderSummaryBox(statusChartSummary, [
+        { label: "최다 상태", value: topStatus ? `${topStatus[0]} ${topStatus[1]}명` : "-" },
+        { label: "합격", value: `${acceptedCount}명` },
+        { label: "검토중+대기", value: `${filteredApplicants.filter((item) => ["검토중", "대기"].includes(item.status)).length}명` },
+      ]);
+
+      renderSummaryBox(issueChartSummary, [
+        { label: "미연결", value: `${filteredApplicants.filter((item) => item.program === "미연결").length}명` },
+        { label: "미수료", value: `${filteredApplicants.filter((item) => item.status === "합격" && item.completion !== "수료").length}명` },
+        { label: "상태 미입력", value: `${filteredApplicants.filter((item) => !item.status || item.status === "미정").length}명` },
+      ]);
+    }
+
+    function createCharts() {
+      if (typeof Chart === "undefined") {
+        return;
+      }
+
+      const commonGridColor = "#e8ecf4";
+      const commonTickColor = "#667085";
+      const getContrastTextColor = (color) => {
+        if (!color || typeof color !== "string") {
+          return "#ffffff";
+        }
+        const hexMatch = color.match(/^#([0-9a-f]{6})$/i);
+        if (hexMatch) {
+          const hex = hexMatch[1];
+          const r = parseInt(hex.slice(0, 2), 16);
+          const g = parseInt(hex.slice(2, 4), 16);
+          const b = parseInt(hex.slice(4, 6), 16);
+          const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          return luminance > 0.62 ? "#111827" : "#ffffff";
+        }
+        const rgbMatch = color.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+        if (rgbMatch) {
+          const r = Number(rgbMatch[1]);
+          const g = Number(rgbMatch[2]);
+          const b = Number(rgbMatch[3]);
+          const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          return luminance > 0.62 ? "#111827" : "#ffffff";
+        }
+        return "#ffffff";
+      };
+      const valueLabelPlugin = {
+        id: "valueLabelPlugin",
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart;
+          ctx.save();
+          ctx.font = "12px Segoe UI";
+          ctx.fillStyle = "#344054";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "bottom";
+
+          if (chart.config.type === "doughnut") {
+            const dataset = chart.data.datasets[0];
+            const total = (dataset?.data || []).reduce((sum, value) => sum + Number(value || 0), 0);
+            const meta = chart.getDatasetMeta(0);
+            meta.data.forEach((element, index) => {
+              const rawValue = Number(dataset.data[index] || 0);
+              if (!rawValue || !total) {
+                return;
+              }
+              const percent = ((rawValue / total) * 100).toFixed(1);
+              const point = element.tooltipPosition();
+              ctx.fillStyle = getContrastTextColor(dataset.backgroundColor?.[index]);
+              ctx.fillText(`${rawValue}명`, point.x, point.y - 2);
+              ctx.fillText(`(${percent}%)`, point.x, point.y + 12);
+            });
+            ctx.restore();
+            return;
+          }
+
+          chart.data.datasets.forEach((_dataset, datasetIndex) => {
+            const meta = chart.getDatasetMeta(datasetIndex);
+            meta.data.forEach((element, index) => {
+              const value = Number(chart.data.datasets[datasetIndex].data[index] || 0);
+              if (!value) {
+                return;
+              }
+              if (chart.options.indexAxis === "y") {
+                const baseX = typeof element.base === "number" ? element.base : 0;
+                const barWidth = Math.abs(element.x - baseX);
+                const placeInside = barWidth >= 54;
+                ctx.fillStyle = placeInside ? "#ffffff" : "#344054";
+                ctx.textAlign = placeInside ? "right" : "left";
+                ctx.textBaseline = "middle";
+                ctx.fillText(`${value}건`, placeInside ? element.x - 8 : element.x + 8, element.y);
+                ctx.textAlign = "center";
+                ctx.textBaseline = "bottom";
+                ctx.fillStyle = "#344054";
+              } else {
+                ctx.fillText(`${value}명`, element.x, element.y - 6);
+              }
+            });
+          });
+          ctx.restore();
+        },
+      };
+
+      const programCanvas = document.getElementById("programOverviewChart");
+      if (programCanvas && Array.isArray(programChartData.labels) && programChartData.labels.length) {
+        chartInstances.programOverviewChart = new Chart(programCanvas, {
+          type: "bar",
+          plugins: [valueLabelPlugin],
+          data: {
+            labels: programChartData.labels,
+            datasets: [
+              {
+                label: "신청",
+                data: programChartData.applied,
+                backgroundColor: "rgba(199, 210, 254, 0.95)",
+                borderRadius: 8,
+              },
+              {
+                label: "합격",
+                data: programChartData.accepted,
+                backgroundColor: "rgba(79, 70, 229, 0.88)",
+                borderRadius: 8,
+              },
+              {
+                label: "수료",
+                data: programChartData.completed,
+                backgroundColor: "rgba(5, 150, 105, 0.88)",
+                borderRadius: 8,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "top",
+                labels: {
+                  color: commonTickColor,
+                  usePointStyle: true,
+                  boxWidth: 8,
+                },
+              },
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { color: commonTickColor },
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: commonGridColor },
+                ticks: {
+                  color: commonTickColor,
+                  precision: 0,
+                  callback: (value) => `${value}명`,
+                },
+              },
+            },
+          },
+        });
+      }
+
+      const statusCanvas = document.getElementById("statusDistributionChart");
+      if (statusCanvas && Array.isArray(statusChartData.labels) && statusChartData.labels.length) {
+        chartInstances.statusDistributionChart = new Chart(statusCanvas, {
+          type: "doughnut",
+          plugins: [valueLabelPlugin],
+          data: {
+            labels: statusChartData.labels,
+            datasets: [{
+              data: statusChartData.values,
+              backgroundColor: [
+                "#4f46e5",
+                "#0ea5e9",
+                "#10b981",
+                "#f59e0b",
+                "#ef4444",
+                "#8b5cf6",
+              ],
+              borderColor: "#ffffff",
+              borderWidth: 2,
+            }],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "62%",
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  color: commonTickColor,
+                  usePointStyle: true,
+                  boxWidth: 8,
+                },
+              },
+            },
+          },
+        });
+      }
+
+      const issueCanvas = document.getElementById("issueBacklogChart");
+      if (issueCanvas && Array.isArray(issueChartData.labels) && issueChartData.labels.length) {
+        chartInstances.issueBacklogChart = new Chart(issueCanvas, {
+          type: "bar",
+          plugins: [valueLabelPlugin],
+          data: {
+            labels: issueChartData.labels,
+            datasets: [{
+              label: "미처리 건수",
+              data: issueChartData.values,
+              backgroundColor: "rgba(217, 119, 6, 0.82)",
+              borderRadius: 8,
+            }],
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                grid: { color: commonGridColor },
+                ticks: {
+                  color: commonTickColor,
+                  precision: 0,
+                  callback: (value) => `${value}건`,
+                },
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: commonTickColor },
+              },
+            },
+          },
+        });
+      }
+
+      updateCharts(applicantsData);
+    }
+
+    function updateIssueCompletionUi() {
+      const hideCompleted = Boolean(hideCompletedToggle?.checked);
+
+      targetCheckboxes.forEach((checkbox) => {
+        const targetId = checkbox.dataset.targetId;
+        const completed = Boolean(completionState[targetId]);
+        const targetItem = checkbox.closest(".issue-target-item");
+        checkbox.checked = completed;
+        targetItem?.classList.toggle("is-complete", completed);
+        targetItem?.classList.toggle("is-hidden", hideCompleted && completed);
+      });
+
+      targetStatusSelects.forEach((selectEl) => {
+        const targetState = executionState[selectEl.dataset.targetId] || {};
+        selectEl.value = targetState.status || "";
+      });
+
+      targetNoteInputs.forEach((inputEl) => {
+        const targetState = executionState[inputEl.dataset.targetId] || {};
+        inputEl.value = targetState.note || "";
+      });
+
+      let totalTargets = 0;
+      let totalCompleted = 0;
+      let activeIssues = 0;
+      progressElements.forEach((element) => {
+        const issue = actionItems[Number(element.dataset.issueIndex)];
+        if (!issue) return;
+        const targetIds = getIssueTargetIds(issue);
+        const completedCount = targetIds.filter((targetId) => completionState[targetId]).length;
+        element.textContent = `완료 ${completedCount}/${targetIds.length}`;
+        totalTargets += targetIds.length;
+        totalCompleted += completedCount;
+        if (completedCount < targetIds.length) {
+          activeIssues += 1;
+        }
+      });
+
+      const totalRemaining = Math.max(0, totalTargets - totalCompleted);
+      issueSummaryTotal.textContent = `${totalTargets}명`;
+      issueSummaryCompleted.textContent = `${totalCompleted}명`;
+      issueSummaryRemaining.textContent = `${totalRemaining}명`;
+      issueSummaryActive.textContent = `${activeIssues}건`;
+      dailySummaryText.textContent = buildDailySummaryText();
+    }
+
+    function getIssueCopyText(issue) {
+      const introByTitle = {
+        "프로그램 미연결 신청자": "안녕하세요. 크리AI티브 교육 운영팀입니다. 신청하신 프로그램 확인을 위해 연락드립니다.",
+        "합격 후 수료 미처리": "안녕하세요. 크리AI티브 교육 운영팀입니다. 수료 처리 확인을 위해 연락드립니다.",
+        "상태 미입력 신청자": "안녕하세요. 크리AI티브 교육 운영팀입니다. 신청 상태 확인을 위해 연락드립니다.",
+      };
+      const intro = introByTitle[issue.title] || "안녕하세요. 크리AI티브 교육 운영팀입니다. 운영 이슈 확인을 위해 연락드립니다.";
+      const targets = (issue.targets || []).map((target) => {
+        if (typeof target === "string") {
+          return `- ${target}`;
+        }
+        const details = Array.isArray(target.details) ? target.details.join(" / ") : "";
+        return `- ${target.title}${details ? " / " + details : ""}`;
+      });
+
+      return [intro, "", `[${issue.title}]`, ...targets].join("\n");
+    }
+
+    async function copyIssueTemplate(issue, button) {
+      const text = getIssueCopyText(issue);
+      await navigator.clipboard.writeText(text);
+      const originalLabel = button.textContent;
+      button.textContent = "복사 완료";
+      setTimeout(() => {
+        button.textContent = originalLabel;
+      }, 1400);
+    }
+
+    function downloadIssueCsv(issue) {
+      const rows = [["이슈", "이름", "상세1", "상세2", "상세3", "상세4", "상세5"]];
+      (issue.targets || []).forEach((target) => {
+        if (typeof target === "string") {
+          rows.push([issue.title, target, "", "", "", "", ""]);
+          return;
+        }
+        const details = Array.isArray(target.details) ? target.details.slice(0, 5) : [];
+        while (details.length < 5) details.push("");
+        rows.push([issue.title, target.title || "", ...details]);
+      });
+
+      const csv = rows.map((row) => row.map(csvEscape).join(",")).join("\r\n");
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${sanitizeFileName(issue.title)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    }
+
+    function downloadAirtableSyncJson() {
+      const actions = getSelectedSyncActions();
+      const payload = {
+        exported_at: new Date().toISOString(),
+        base_id: airtableBaseId,
+        action_count: actions.length,
+        actions,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "airtable_sync_actions.json";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+      return actions.length;
+    }
+
+    targetCheckboxes.forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        completionState[checkbox.dataset.targetId] = checkbox.checked;
+        persistCompletionState();
+        updateIssueCompletionUi();
+      });
+    });
+
+    targetStatusSelects.forEach((selectEl) => {
+      selectEl.addEventListener("change", () => {
+        const targetId = selectEl.dataset.targetId;
+        executionState[targetId] = {
+          ...(executionState[targetId] || {}),
+          status: selectEl.value,
+        };
+        persistExecutionState();
+      });
+    });
+
+    targetNoteInputs.forEach((inputEl) => {
+      inputEl.addEventListener("input", () => {
+        const targetId = inputEl.dataset.targetId;
+        executionState[targetId] = {
+          ...(executionState[targetId] || {}),
+          note: inputEl.value,
+        };
+        persistExecutionState();
+      });
+    });
+
+    if (hideCompletedToggle) {
+      hideCompletedToggle.checked = hideCompletedState;
+      hideCompletedToggle.addEventListener("change", () => {
+        persistHideCompletedState(hideCompletedToggle.checked);
+        updateIssueCompletionUi();
+      });
+    }
+
+    copyButtons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const issue = actionItems[Number(button.dataset.issueIndex)];
+        if (!issue) return;
+        try {
+          await copyIssueTemplate(issue, button);
+        } catch (_error) {
+          button.textContent = "복사 실패";
+          setTimeout(() => {
+            button.textContent = "연락 템플릿 복사";
+          }, 1400);
+        }
+      });
+    });
+
+    exportButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const issue = actionItems[Number(button.dataset.issueIndex)];
+        if (issue) {
+          downloadIssueCsv(issue);
+        }
+      });
+    });
+
+    issueToggleButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const issueCard = button.closest("[data-issue-card]");
+        if (!issueCard) {
+          return;
+        }
+        issueCard.classList.toggle("is-collapsed");
+      });
+    });
+
+    targetDetailToggleButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const targetItem = button.closest(".issue-target-item");
+        if (!targetItem) {
+          return;
+        }
+        targetItem.classList.toggle("is-collapsed");
+      });
+    });
+
+    if (copyDailySummaryButton) {
+      copyDailySummaryButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(buildDailySummaryText());
+          const originalLabel = copyDailySummaryButton.textContent;
+          copyDailySummaryButton.textContent = "복사 완료";
+          setTimeout(() => {
+            copyDailySummaryButton.textContent = originalLabel;
+          }, 1400);
+        } catch (_error) {
+          copyDailySummaryButton.textContent = "복사 실패";
+          setTimeout(() => {
+            copyDailySummaryButton.textContent = "요약 복사";
+          }, 1400);
+        }
+      });
+    }
+
+    if (exportAirtableSyncButton) {
+      exportAirtableSyncButton.addEventListener("click", () => {
+        const count = downloadAirtableSyncJson();
+        const originalLabel = exportAirtableSyncButton.textContent;
+        exportAirtableSyncButton.textContent = count ? `JSON ${count}건 내보냄` : "내보낼 대상 없음";
+        setTimeout(() => {
+          exportAirtableSyncButton.textContent = originalLabel;
+        }, 1600);
+      });
+    }
+
+    createCharts();
+    updateIssueCompletionUi();
+  </script>
+</body>
+</html>
+    
